@@ -8,7 +8,12 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.168.3",
+    "greenlet>=3.5.6",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "sqlmodel>=0.0.51",
     "uvicorn[standard]>=0.58.0",
 ]
 
@@ -18,3 +23,26 @@ workbase = "workbase:main"
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "lint>=1.2.1",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "taskipy>=1.14.1",
+]
+
+[tool.pytest]
+pythonpath = ['.']
+addopts = ['-p', 'no:warnings', '--cov=src/workbase', '--cov-context=test']
+
+
+[tool.taskipy.tasks]
+run = "uv run uvicorn workbase.main:app --reload"
+test = 'pytest -s -x -vv --cov=src/workbase --cov-report=term-missing --cov-report=html:coverage_html'
+makemigration = 'uv run alembic revision --autogenerate -m '
+upmigration = 'uv run alembic upgrade head'
