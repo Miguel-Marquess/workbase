@@ -28,6 +28,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "factory-boy>=3.3.3",
     "httpx>=0.29.0",
     "lint>=1.2.1",
     "mypy>=2.5.0",
