@@ -8,3 +8,6 @@ class Settings(BaseSettings):
     POSTGRES_DB: str
     POSTGRES_PASSWORD: str
     DEBUG: bool
+    TOKEN_EXPIRE_MINUTES: int
+    TOKEN_SECRET_KEY: str
+    ALGORITHM: str

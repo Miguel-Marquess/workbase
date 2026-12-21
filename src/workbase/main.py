@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from workbase.api.routes import users
+from workbase.api.routes import users, auth
 
 app = FastAPI(
     title='WorkBase',
@@ -8,6 +8,7 @@ app = FastAPI(
 )
 
 app.include_router(users.router)
+app.include_router(auth.router)
 
 @app.get('/')
 async def home():
