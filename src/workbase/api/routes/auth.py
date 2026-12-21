@@ -1,5 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException
-from workbase.core.dependencies.core import T_Session
+from fastapi import APIRouter, Depends
+from workbase.core.dependencies.database import T_Session
 from workbase.schemas.auth import Token
 from sqlmodel import select
 from workbase.core.exceptions.auth import DataIncorrect
@@ -15,7 +15,7 @@ async def login(session: T_Session, form: Annotated[OAuth2PasswordRequestForm, D
     user = await session.scalar(select(UserModel).where(UserModel.email == form.username))
 
     if not user or not verify_password(form.password, user.password):
-        raise HTTPException(status_code=400, detail='Email or Password incorrect.')
+        raise DataIncorrect()
 
     token = create_access_token({'sub': form.username})
 

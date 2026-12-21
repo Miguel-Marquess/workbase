@@ -16,7 +16,8 @@ class UserModel(User, TimeStampModel, table=True):
         default=Role.USER
     )
     password: str = Field(
-        nullable=False
+        nullable=False,
+        min_length=8
     )
     is_active: bool = Field(
         default=True,
