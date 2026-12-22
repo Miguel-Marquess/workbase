@@ -1,2 +1,3 @@
-from workbase.models.tickets import Tickets
-from workbase.models.users import UserModel
+from workbase.models.db_models import (
+    TicketsModel, UserModel, 
+    CategoriesModel, CommentsModel, FilesModel, TicketsHistoryModel)

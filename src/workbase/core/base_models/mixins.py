@@ -1,8 +1,15 @@
-from sqlmodel import SQLModel, Field
 from datetime import datetime, timezone
+import uuid
+from sqlmodel import Field, SQLModel
 
 def get_current_time():
     return datetime.now(timezone.utc)
+
+class ID:
+    id: uuid.UUID = Field(
+        default_factory=uuid.uuid4,
+        primary_key=True
+    )
 
 class TimeStampModel(SQLModel):
     created_at: datetime = Field(
@@ -14,14 +21,8 @@ class TimeStampModel(SQLModel):
         nullable=False
     )
 
-class User(SQLModel):
-    name: str = Field(
-            max_length=50,
-            min_length=5,
-            nullable=False,
-            unique=True
-        )
-    email: str = Field(
-        nullable=False,
-        unique=True
+class Auditor(SQLModel):
+    updated_by: uuid.UUID = Field(
+        foreign_key='users.id'
     )
+

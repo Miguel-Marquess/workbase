@@ -1,6 +1,10 @@
 from sqlmodel import SQLModel, Field
-from workbase.core.models import User, TimeStampModel
+from workbase.core.BaseModels.models import User, TimeStampModel
 from workbase.core.schemas import PublicSchema
+
+
+class TicketsPublic():
+    pass
 
 class UserCreate(User):
     ...
@@ -10,7 +14,7 @@ class UserCreate(User):
     )
 
 class UserPublic(User, PublicSchema, TimeStampModel):
-    is_active: bool
+    tickets: list['TicketsPublic']
 
 class UserUpdate(SQLModel):
     name: str | None = Field(default=None, min_length=5)
