@@ -2,7 +2,7 @@ from jwt import decode, encode
 from jwt.exceptions import DecodeError
 from pwdlib import PasswordHash
 from workbase.core.dependencies.database import T_Session
-from workbase.models.users import UserModel
+from workbase.models.db_models import UserModel
 from fastapi.security import OAuth2PasswordBearer
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo

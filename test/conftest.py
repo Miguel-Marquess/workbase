@@ -20,11 +20,11 @@ from sqlalchemy.pool import NullPool
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from workbase.core.enums import Role
-from workbase.core.models import get_current_time
+from workbase.core.BaseModels.models import get_current_time
 from workbase.core.security import get_password_hash
 from workbase.core.settings import Settings
 from workbase.main import app
-from workbase.models.users import UserModel
+from workbase.models.db_models import UserModel
 from workbase.repositories.database import get_session
 from workbase.schemas.users import UserCreate, UserPublic
 

@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from workbase.core.dependencies.database import T_Session
 from workbase.core.dependencies.auth import CurrentUser
 from workbase.schemas.users import UserPublic, UserCreate, UserUpdate
-from workbase.models.users import UserModel
+from workbase.models.db_models import UserModel
 from workbase.core.security import get_password_hash
 
 router = APIRouter(prefix='/api/v1/users', tags=['users'])

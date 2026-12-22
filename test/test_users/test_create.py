@@ -13,7 +13,7 @@ from test.conftest import (
 )
 from workbase.core.enums import Role
 from workbase.core.security import verify_password
-from workbase.models.users import UserModel
+from workbase.models.db_models import UserModel
 
 pytestmark = pytest.mark.asyncio
 

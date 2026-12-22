@@ -3,7 +3,7 @@ from workbase.core.dependencies.database import T_Session
 from workbase.schemas.auth import Token
 from sqlmodel import select
 from workbase.core.exceptions.auth import DataIncorrect
-from workbase.models.users import UserModel
+from workbase.models.db_models import UserModel
 from typing import Annotated
 from workbase.core.security import verify_password, create_access_token
 from fastapi.security import OAuth2PasswordRequestForm
