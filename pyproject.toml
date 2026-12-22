@@ -44,9 +44,35 @@ dev = [
 pythonpath = ['.']
 addopts = ['-p', 'no:warnings', '--cov=src/workbase', '--cov-context=test']
 
+[tool.ruff]
+
+line-length = 88
+indent-width = 4
+exclude = [
+    ".git",
+    ".venv",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "build",
+    "dist",
+    "alembic/versions",
+]
+
+[tool.ruff.lint]
+preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
+ignore = ['PLW0108', 'PLR0913', 'PLR0917']
+
+[tool.ruff.format]
+preview = true
+quote-style = 'single'
 
 [tool.taskipy.tasks]
+lint = 'ruff check'
 run = "uv run uvicorn workbase.main:app --reload"
 test = 'pytest -s -x -vv --cov=src/workbase --cov-report=term-missing --cov-report=html:coverage_html'
+format = 'ruff check && ruff format'
 makemigration = 'uv run alembic revision --autogenerate -m '
 upmigration = 'uv run alembic upgrade head'

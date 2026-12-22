@@ -1,26 +1,30 @@
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from fastapi import Depends
+from fastapi.security import OAuth2PasswordBearer
 from jwt import decode, encode
 from jwt.exceptions import DecodeError
 from pwdlib import PasswordHash
-from workbase.core.dependencies.database import T_Session
-from workbase.models.db_models import UserModel
-from fastapi.security import OAuth2PasswordBearer
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
-from fastapi import Depends
-from workbase.core.settings import Settings
-from workbase.core.exceptions.auth import InvalidCredentials
 from sqlmodel import select
 
+from workbase.core.dependencies.database import T_Session
+from workbase.core.exceptions.auth import InvalidCredentials
+from workbase.core.settings import Settings
+from workbase.models.db_models import UserModel
 
 pwd_context = PasswordHash.recommended()
 auth_scheme = OAuth2PasswordBearer(tokenUrl='api/v1/auth/login')
 settings = Settings()
 
+
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password=password)
 
+
 def verify_password(password: str, hashed_password: str) -> bool:
     return pwd_context.verify(password, hashed_password)
+
 
 def create_access_token(claims: dict) -> dict[str, str]:
     to_encode = claims.copy()
@@ -35,11 +39,14 @@ def create_access_token(claims: dict) -> dict[str, str]:
 
     return encoded
 
+
 async def get_current_user(
-        session: T_Session, 
-        access_token: str = Depends(auth_scheme)) -> UserModel:
+    session: T_Session, access_token: str = Depends(auth_scheme)
+) -> UserModel:
     def decode_bearer_token(jwt: str):
-        credentials = decode(access_token, settings.TOKEN_SECRET_KEY, settings.ALGORITHM)
+        credentials = decode(
+            access_token, settings.TOKEN_SECRET_KEY, settings.ALGORITHM
+        )
         if not credentials.get('sub') or not credentials.get('exp'):
             raise InvalidCredentials
         return credentials
@@ -49,8 +56,7 @@ async def get_current_user(
     except DecodeError:
         raise InvalidCredentials()
     user = await session.scalar(
-        select(UserModel).where(
-            UserModel.email == payload_decoded.get('sub'))
+        select(UserModel).where(UserModel.email == payload_decoded.get('sub'))
     )
 
     if not user:

@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from workbase!")
+    print('Hello from workbase!')
