@@ -1,29 +1,24 @@
-
-from fastapi.responses import JSONResponse
 from fastapi import Request
+from fastapi.responses import JSONResponse
+
 from workbase.core.exceptions.auth import (
-    DataIncorrect, InvalidCredentials, SignatureExpired)
+    DataIncorrect,
+    InvalidCredentials,
+    SignatureExpired,
+)
 
 
-async def data_incorrect(
-    req: Request, exc: DataIncorrect
-) -> JSONResponse:
+async def data_incorrect(req: Request, exc: DataIncorrect) -> JSONResponse:
     return JSONResponse(
-        content={
-            'detail': 'Email or Password incorrect.'
-        },
-        status_code=400
+        content={'detail': 'Email or Password incorrect.'}, status_code=400
     )
 
-async def invalid_credentials(
-    req: Request, exc: InvalidCredentials
-) -> JSONResponse:
+
+async def invalid_credentials(req: Request, exc: InvalidCredentials) -> JSONResponse:
     return JSONResponse(
-        content={
-            'detail': 'Invalid Credentials. Forbidden'
-        },
-        status_code=401
+        content={'detail': 'Invalid Credentials. Forbidden'}, status_code=401
     )
+
 
 async def expired_signature(req: Request, exc: SignatureExpired) -> JSONResponse:
     return JSONResponse(
@@ -35,5 +30,5 @@ async def expired_signature(req: Request, exc: SignatureExpired) -> JSONResponse
 auth_exceptions_handlers = {
     DataIncorrect: data_incorrect,
     InvalidCredentials: invalid_credentials,
-    SignatureExpired: expired_signature
+    SignatureExpired: expired_signature,
 }
